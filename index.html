@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Інтерактивний онлайн-тест з математики для тренування обчислень, рівнянь і відношень.">
+  <title>Математика — інтерактивний тест</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="На початок тесту">
+        <span class="brand-mark" aria-hidden="true">m</span>
+        <span>
+          <strong>Математика</strong>
+          <small>Тренувальний тест</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="Змінити тему" title="Змінити тему">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.91-.1-1.35A7 7 0 0 1 13.35 3.1 9.7 9.7 0 0 0 12 3Z"/>
+          </svg>
+        </button>
+        <button class="button button-primary button-compact" id="finishTopButton" type="button">Завершити</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Тренування · 15 завдань</p>
+          <h1>Задачі на обчислення.<br><span>Рівняння та відношення</span></h1>
+          <p class="hero-copy">Обирай відповіді у своєму темпі. Можна перевіряти окремі завдання, переходити між номерами й завершити тест, коли всі відповіді готові.</p>
+          <div class="hero-meta" aria-label="Інформація про тест">
+            <span><b>15</b> завдань</span>
+            <span><b>15</b> балів</span>
+            <span>Без обмеження часу</span>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <span class="formula formula-one">6 · 3</span>
+          <span class="formula formula-two">15 + 4x</span>
+          <span class="formula formula-three">a &gt; 22</span>
+          <div class="hero-number">15</div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Тест">
+        <aside class="navigator">
+          <div class="progress-copy">
+            <span>Твій прогрес</span>
+            <strong id="progressText">0 із 15</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+          <div class="legend">
+            <span><i class="legend-dot answered"></i>Перевірено</span>
+            <span><i class="legend-dot current"></i>Поточне</span>
+          </div>
+          <div class="question-grid" id="questionGrid" aria-label="Навігація між завданнями"></div>
+          <button class="button button-ghost reset-button" id="resetButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M5.1 15a8 8 0 0 0 13.2 2M18.9 9A8 8 0 0 0 5.7 7"/></svg>
+            Почати заново
+          </button>
+        </aside>
+
+        <div class="test-stage">
+          <article class="question-card" id="questionCard" aria-live="polite"></article>
+          <div class="test-controls">
+            <button class="button button-secondary" id="prevButton" type="button">
+              <span aria-hidden="true">←</span> Назад
+            </button>
+            <span class="mobile-position" id="mobilePosition"></span>
+            <button class="button button-primary" id="nextButton" type="button">
+              Далі <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-panel" id="resultPanel" hidden aria-live="polite"></section>
+    </main>
+
+    <footer>
+      <span>Створено для онлайн-розміщення на GitHub Pages</span>
+      <span>Відповіді зберігаються лише в цьому браузері</span>
+    </footer>
+  </div>
+
+  <template id="resultTemplate">
+    <div class="result-visual">
+      <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="score-ring-bg" cx="60" cy="60" r="50"/>
+        <circle class="score-ring-value" cx="60" cy="60" r="50"/>
+      </svg>
+      <div class="score-number"><strong></strong><span>із 15</span></div>
+    </div>
+    <div class="result-copy">
+      <p class="eyebrow">Результат</p>
+      <h2></h2>
+      <p></p>
+      <div class="result-actions">
+        <button class="button button-primary review-button" type="button">Переглянути помилки</button>
+        <button class="button button-secondary retry-button" type="button">Пройти ще раз</button>
+      </div>
+    </div>
+  </template>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
